@@ -13,12 +13,7 @@ dotenv.config();
 
 // // this is our MongoDB database
 // try {
-//   const conn = await mongoose.connect(process.env.MONGO_URL, {
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true,
-//     useFindAndModify: false,
-//     useCreateIndex: true,
-//   });
+//   const conn = await mongoose.connect(process.env.MONGO_URL);
 //   console.log(`Connected to MongoDB ${conn.connection.host}`);
 // } catch (error) {
 //   console.log(`Error in MongoDB Connection`);
