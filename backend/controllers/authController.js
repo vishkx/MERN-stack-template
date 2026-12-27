@@ -1,119 +1,61 @@
-import { hashPassword, comparePassword } from "../helpers/authHelper.js";
-import userModel from "../models/userModel.js";
-import JWT from "jsonwebtoken";
+import jwt from "jsonwebtoken";
+
+import { comparePassword, hashPassword } from "../helpers/authHelper.js";
+import User from "../models/userModel.js";
+
+const REQUIRED_FIELDS = ["name", "email", "password", "phone", "address"];
 
 export const registerController = async (req, res) => {
-  try {
-    const { name, email, password, phone, address } = req.body;
+  const body = req.body ?? {};
+  const missing = REQUIRED_FIELDS.filter(
+    (field) => typeof body[field] !== "string" || !body[field].trim(),
+  );
+  if (missing.length) {
+    return res
+      .status(400)
+      .json({ success: false, message: `Required: ${missing.join(", ")}` });
+  }
 
-    // validations
-    if (!name) return res.send({ error: "Name is Required" });
-    if (!email) return res.send({ error: "email is Required" });
-    if (!password) return res.send({ error: "password is Required" });
-    if (!phone) return res.send({ error: "Phone no is Required" });
-    if (!address) return res.send({ error: "address is Required" });
-
-    // check user
-    const existingUser = await userModel.findOne({ email: email?.toString() });
-
-    // existing user
-    if (existingUser) {
-      return res.status(200).send({
-        success: true,
-        message: "Already registed, Please login!",
-      });
-    }
-
-    // register user
-    const hashedPassword = await hashPassword(password);
-
-    // save (TIP: if key,value same, we can use {name} === {name: name})
-    const newUser = await new userModel({
-      name,
-      email,
-      phone,
-      address,
-      password: hashedPassword,
-    }).save();
-
-    res.status(201).send({
-      success: true,
-      message: "User Registration successfull",
-      user: newUser,
-    });
-  } catch (error) {
-    console.log(error);
-    res.status(500).send({
+  const { name, email, password, phone, address } = body;
+  if (await User.exists({ email })) {
+    return res.status(409).json({
       success: false,
-      message: "Error in registration",
-      error: error,
+      message: "Already registered, please log in",
     });
   }
+
+  const user = await User.create({
+    name,
+    email,
+    phone,
+    address,
+    password: await hashPassword(password),
+  });
+  res
+    .status(201)
+    .json({ success: true, message: "Registered successfully", user });
 };
 
-// POST LOGIN
 export const loginController = async (req, res) => {
-  try {
-    const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
+  const user =
+    typeof email === "string" && typeof password === "string"
+      ? await User.findOne({ email })
+      : null;
 
-    // validation
-    if (!email || !password) {
-      return res.status(404).send({
-        success: false,
-        message: "Invalid email or password",
-      });
-    }
-
-    //check user
-    const user = await userModel.findOne({ email: email?.toString() });
-    if (!user) {
-      return res.status(404).send({
-        success: false,
-        message: "Email is not registerd",
-      });
-    }
-
-    //check password
-    const match = await comparePassword(password, user.password);
-    if (!match) {
-      return res.status(200).send({
-        success: false,
-        message: "Invalid Password",
-      });
-    }
-
-    //token
-    const token = await JWT.sign({ _id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "7d",
-    });
-    res.status(200).send({
-      success: true,
-      message: "login successfully",
-      user: {
-        _id: user._id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        adddress: user.address,
-      },
-      token,
-    });
-  } catch (error) {
-    console.log(error);
-    res.status(500).send({
-      success: false,
-      message: "Error in login",
-      error,
-    });
+  if (!user || !(await comparePassword(password, user.password))) {
+    return res
+      .status(401)
+      .json({ success: false, message: "Invalid email or password" });
   }
+
+  const token = jwt.sign({ _id: user._id }, process.env.JWT_SECRET, {
+    expiresIn: "7d",
+  });
+  res.json({ success: true, message: "Logged in successfully", user, token });
 };
 
-//test controller
+// Example of a route that only admins can reach
 export const testController = (req, res) => {
-  try {
-    res.send("Protected Routes");
-  } catch (error) {
-    console.log(error);
-    res.send({ error });
-  }
+  res.json({ success: true, message: "You are signed in as an admin" });
 };

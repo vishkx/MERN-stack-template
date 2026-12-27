@@ -1,47 +1,19 @@
-import mongoose from "mongoose";
-import express from "express";
-import cors from "cors";
-import bodyParser from "body-parser";
-import morgan from "morgan";
-import path from "path";
-import dotenv from "dotenv";
-
-import router from "./router.js";
-
-const app = express();
-dotenv.config();
-
-// // this is our MongoDB database
-// try {
-//   const conn = await mongoose.connect(process.env.MONGO_URL, {
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true,
-//     useFindAndModify: false,
-//     useCreateIndex: true,
-//   });
-//   console.log(`Connected to MongoDB ${conn.connection.host}`);
-// } catch (error) {
-//   console.log(`Error in MongoDB Connection`);
-// }
-
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(bodyParser.json());
-app.use(morgan("dev"));
-
-// Serve up static assets (usually on heroku)
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "frontend/build")));
-}
-
-// rest api
-app.get("/", (req, res) => {
-  res.send("Api route checking");
-});
-app.use("/api/v1", cors(), router);
+import app from "./app.js";
+import { connectDB } from "./config/db.js";
 
 const PORT = process.env.PORT || 3000;
 
-// Start the API server
+if (!process.env.JWT_SECRET) {
+  console.warn("JWT_SECRET is not set, so login won't work yet.");
+}
+
+try {
+  await connectDB();
+} catch (error) {
+  console.error(`Couldn't connect to MongoDB: ${error.message}`);
+  process.exit(1);
+}
+
 app.listen(PORT, () => {
-  console.log(`Server is listening at: ${PORT} => http://localhost:${PORT}`);
+  console.log(`Server is running at http://localhost:${PORT}`);
 });
