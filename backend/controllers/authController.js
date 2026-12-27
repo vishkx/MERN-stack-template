@@ -4,6 +4,10 @@ import { comparePassword, hashPassword } from "../helpers/authHelper.js";
 import User from "../models/userModel.js";
 
 const REQUIRED_FIELDS = ["name", "email", "password", "phone", "address"];
+const EMAIL_TAKEN = {
+  success: false,
+  message: "Already registered, please log in",
+};
 
 export const registerController = async (req, res) => {
   const body = req.body ?? {};
@@ -18,22 +22,25 @@ export const registerController = async (req, res) => {
 
   const { name, email, password, phone, address } = body;
   if (await User.exists({ email })) {
-    return res.status(409).json({
-      success: false,
-      message: "Already registered, please log in",
-    });
+    return res.status(409).json(EMAIL_TAKEN);
   }
 
-  const user = await User.create({
-    name,
-    email,
-    phone,
-    address,
-    password: await hashPassword(password),
-  });
-  res
-    .status(201)
-    .json({ success: true, message: "Registered successfully", user });
+  try {
+    const user = await User.create({
+      name,
+      email,
+      phone,
+      address,
+      password: await hashPassword(password),
+    });
+    res
+      .status(201)
+      .json({ success: true, message: "Registered successfully", user });
+  } catch (error) {
+    // 11000: someone else signed up with this email at the same time
+    if (error.code !== 11000) throw error;
+    res.status(409).json(EMAIL_TAKEN);
+  }
 };
 
 export const loginController = async (req, res) => {

@@ -10,7 +10,7 @@ if (!process.env.JWT_SECRET) {
 try {
   await connectDB();
 } catch (error) {
-  console.error(`Couldn't connect to MongoDB: ${error.message}`);
+  console.error(`MongoDB isn't ready: ${error.message}`);
   process.exit(1);
 }
 
