@@ -2,9 +2,9 @@ import { afterEach, expect, mock, test } from "bun:test";
 import { configureStore } from "@reduxjs/toolkit";
 import { fireEvent, render, screen } from "@testing-library/react";
 
+import { ThemeProvider } from "next-themes";
 import { Provider } from "react-redux";
 
-import { ThemeProvider } from "@/components/theme-provider";
 import { api } from "@/lib/api";
 import Home from "@/pages/Home";
 import users from "@/store/slices/usersSlice";
@@ -17,7 +17,10 @@ afterEach(() => {
 const renderHome = () =>
   render(
     <Provider store={configureStore({ reducer: { users } })}>
-      <ThemeProvider>
+      <ThemeProvider
+        attribute="class"
+        scriptProps={{ type: "application/json" }}
+      >
         <Home />
       </ThemeProvider>
     </Provider>,
