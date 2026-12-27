@@ -40,7 +40,7 @@ bun install
 cp backend/.env.example backend/.env
 ```
 
-In `backend/.env`, set `MONGO_URL` to your database and `JWT_SECRET` to a long random value. Then start both parts:
+In `backend/.env`, set `MONGO_URL` to your database and `JWT_SECRET` to a long random value. Make sure MongoDB is running, then start both parts:
 
 ```bash
 bun run dev
