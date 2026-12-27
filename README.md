@@ -11,6 +11,15 @@ A full-stack starter with MongoDB, Express and React, with sign-up and login in 
   <img src=".github/assets/start-page-light.png" alt="The start page: a live request through the stack, with the logo and version of each tool below it" />
 </picture>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lighthouse-dark.png" />
+    <img src=".github/assets/lighthouse-light.png" width="480" alt="Lighthouse scores on desktop: performance 100, accessibility 100, best practices 100 and SEO 100" />
+  </picture>
+  <br />
+  Lighthouse scores for the start page on desktop, measured locally in December 2026. On mobile, performance is 99 and the rest are 100.
+</p>
+
 ## What's included
 
 | Part     | Tools                                                                                                                                               |
@@ -41,15 +50,6 @@ The app opens at http://localhost:5173 and the API runs at http://localhost:3000
 
 If you use npm, run `npm create mern-stack-template my-app` instead of the first command.
 
-## Lighthouse scores
-
-| Production build | Performance | Accessibility | Best practices | SEO |
-| ---------------- | ----------- | ------------- | -------------- | --- |
-| Mobile           | 99          | 100           | 100            | 100 |
-| Desktop          | 100         | 100           | 100            | 100 |
-
-Measured locally on the start page in December 2026. To check your own build, run `bun run build` and `bun run start`, then open Lighthouse in Chrome's DevTools.
-
 ## Scripts
 
 Run these from the project's root folder.
@@ -64,6 +64,8 @@ Run these from the project's root folder.
 | `bun run test`   | Runs the backend and page tests                       |
 | `bun run lint`   | Checks the code with ESLint                           |
 | `bun run format` | Formats the code with Prettier                        |
+
+To check your build with Lighthouse, run `bun run build` and `bun run start`, then open Lighthouse in Chrome's DevTools.
 
 ## API
 
