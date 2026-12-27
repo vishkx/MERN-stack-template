@@ -11,7 +11,7 @@ export default defineConfig([
     extends: [js.configs.recommended],
   },
   {
-    files: ["backend/**/*.js", "**/*.config.js"],
+    files: ["backend/**/*.js", "cli/**/*.js", "**/*.config.js"],
     languageOptions: { globals: { ...globals.node, Bun: "readonly" } },
   },
   {

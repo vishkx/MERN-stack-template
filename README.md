@@ -1,6 +1,7 @@
 # MERN stack template
 
 [![build](https://github.com/vishkx/MERN-stack-template/actions/workflows/build.yml/badge.svg)](https://github.com/vishkx/MERN-stack-template/actions/workflows/build.yml)
+[![npm](https://img.shields.io/npm/v/create-mern-stack-template)](https://www.npmjs.com/package/create-mern-stack-template)
 [![License: MIT](https://img.shields.io/github/license/vishkx/MERN-stack-template)](LICENSE)
 
 A full-stack starter with MongoDB, Express and React, with sign-up and login in place. It runs on [Bun](https://bun.com), which takes the place of Node.js and npm.
@@ -24,7 +25,7 @@ A full-stack starter with MongoDB, Express and React, with sign-up and login in 
 You need [Bun](https://bun.com/docs/installation) 1.4 or newer, and [MongoDB](https://www.mongodb.com/docs/manual/installation/) 4.4 or newer.
 
 ```bash
-git clone https://github.com/vishkx/MERN-stack-template.git my-app
+bun create mern-stack-template my-app
 cd my-app
 bun install
 cp backend/.env.example backend/.env
@@ -37,6 +38,8 @@ bun run dev
 ```
 
 The app opens at http://localhost:5173 and the API runs at http://localhost:3000. If `MONGO_URL` is empty, the app still starts, but sign-up and login don't work.
+
+If you use npm, run `npm create mern-stack-template my-app` instead of the first command.
 
 ## Lighthouse scores
 
