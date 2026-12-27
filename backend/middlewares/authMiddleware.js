@@ -1,42 +1,23 @@
-import JWT from "jsonwebtoken";
-import userModel from "../models/userModel.js";
+import jwt from "jsonwebtoken";
 
-//Protected Routes token base
-export const requireSignIn = async (req, res, next) => {
+import User from "../models/userModel.js";
+
+// Requires a valid token in the Authorization header, with or without "Bearer "
+export const requireSignIn = (req, res, next) => {
   try {
-    const decode = JWT.verify(
-      req.headers.authorization,
-      process.env.JWT_SECRET
-    );
-    req.user = decode;
-    next();
-  } catch (error) {
-    console.log(error);
-    res.status(401).send({
-      success: false,
-      message: "Unauthorized",
-    });
+    const token = req.headers.authorization?.replace(/^Bearer\s+/i, "");
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return res.status(401).json({ success: false, message: "Unauthorized" });
   }
+  next();
 };
 
-//admin acceess
+// Use after requireSignIn
 export const isAdmin = async (req, res, next) => {
-  try {
-    const user = await userModel.findById(req.user._id);
-    if (user.role !== 1) {
-      return res.status(401).send({
-        success: false,
-        message: "UnAuthorized Access",
-      });
-    } else {
-      next();
-    }
-  } catch (error) {
-    console.log(error);
-    res.status(401).send({
-      success: false,
-      message: "Error in admin middelware",
-      error: error,
-    });
+  const user = await User.findById(req.user._id);
+  if (user?.role !== 1) {
+    return res.status(403).json({ success: false, message: "Admins only" });
   }
+  next();
 };

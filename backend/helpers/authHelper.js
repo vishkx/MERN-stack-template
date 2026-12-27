@@ -1,15 +1,7 @@
-import bcrypt from "bcrypt";
+// Bun has bcrypt built in, so no native package is needed.
+// Hashes made by the "bcrypt" package still verify.
+export const hashPassword = (password) =>
+  Bun.password.hash(password, { algorithm: "bcrypt", cost: 10 });
 
-export const hashPassword = async (password) => {
-  try {
-    const saltRounds = 10;
-    const hashedPassword = await bcrypt.hash(password, saltRounds);
-    return hashedPassword;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const comparePassword = async (password, hashedPassword) => {
-  return bcrypt.compare(password, hashedPassword);
-};
+export const comparePassword = (password, hash) =>
+  Bun.password.verify(password, hash);

@@ -1,19 +1,30 @@
 {
-    "name": "mern-stack-template",
-    "version": "1.0.0",
-    "scripts": {
-      "start": "concurrently \"npm run server\" \"npm run client\"",
-      "setup": "npm i && cd frontend && npm i && cd ../backend && npm i && cd ..",
-      "server": "cd backend && npm start",
-      "client": "cd frontend && npm start",
-
-      "build": "concurrently \"npm run server\" \"npm run build:client\"",
-      "build:client": "cd frontend && npm run build",
-
-      "build:preview": "concurrently \"npm run server\" \"npm run build:client:preview\"",
-      "build:client:preview": "cd frontend && npm run build && npm run preview"
-    },
-    "dependencies": {
-      "concurrently": "^9.1.0"
-    }
+  "name": "mern-stack-template",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "server": "bun run --filter server dev",
+    "client": "bun run --filter frontend dev",
+    "build": "bun run --filter frontend build",
+    "start": "NODE_ENV=production bun run --filter server start",
+    "test": "bun run --filter server test",
+    "lint": "bunx --bun eslint . --max-warnings 0",
+    "format": "bunx --bun prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1"
   }
+}
