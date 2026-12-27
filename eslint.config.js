@@ -24,11 +24,7 @@ export default defineConfig([
   },
   {
     // shadcn components export their variants next to the component
-    files: [
-      "frontend/src/components/ui/**",
-      "frontend/src/components/theme-provider.jsx",
-      "frontend/test/**",
-    ],
+    files: ["frontend/src/components/ui/**", "frontend/test/**"],
     rules: { "react-refresh/only-export-components": "off" },
   },
 ]);

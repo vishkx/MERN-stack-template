@@ -98,6 +98,8 @@ In development, Vite passes `/api` requests to the backend. Set `VITE_PROXY_TARG
 
 To add a shadcn/ui component, run `bunx shadcn@latest add dialog` inside `frontend`.
 
+To change the theme, pick one at [ui.shadcn.com/themes](https://ui.shadcn.com/themes) and paste its variables into `frontend/src/index.css`. Light and dark switching uses [next-themes](https://github.com/pacocoursey/next-themes).
+
 ## Before you go live
 
 The user model and the login flow are a starting point. Add rate limiting, email verification and stricter checks on passwords, and limit `cors()` to your own domain.

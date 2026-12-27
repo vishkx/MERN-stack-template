@@ -15,8 +15,14 @@ const stops = [
     name: "Redux Toolkit",
     detail: "The store tracks the request",
     icon: icons.redux,
+    adapt: true,
   },
-  { name: "Express", detail: "The backend answers", icon: icons.express },
+  {
+    name: "Express",
+    detail: "The backend answers",
+    icon: icons.express,
+    adapt: true,
+  },
 ];
 
 const commands = [
@@ -45,7 +51,7 @@ export default function Home() {
 
       <main className="space-y-16 pt-8 pb-24 sm:pt-14">
         <div className="max-w-3xl space-y-5">
-          <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-7xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             Your app is running
           </h1>
           <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
@@ -64,11 +70,7 @@ export default function Home() {
           onSend={() => dispatch(fetchUsers())}
         >
           {users.items.map((item) => (
-            <Badge
-              key={item}
-              variant="outline"
-              className="border-panel-muted/50 text-panel-foreground"
-            >
+            <Badge key={item} variant="secondary">
               {item}
             </Badge>
           ))}
