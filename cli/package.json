@@ -1,0 +1,42 @@
+{
+  "name": "create-mern-stack-template",
+  "version": "0.0.0",
+  "description": "Create a full-stack app with MongoDB, Express 5, React 19, Tailwind CSS 4 and shadcn/ui, with login built in and running on Bun",
+  "type": "module",
+  "bin": {
+    "create-mern-stack-template": "cli.js"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mern-stack",
+    "mongodb",
+    "express",
+    "react",
+    "bun",
+    "mongoose",
+    "vite",
+    "redux-toolkit",
+    "tailwindcss",
+    "shadcn-ui",
+    "jwt-authentication",
+    "fullstack",
+    "starter-template",
+    "template"
+  ],
+  "author": "Vishal",
+  "license": "MIT",
+  "homepage": "https://github.com/vishkx/MERN-stack-template#readme",
+  "bugs": {
+    "url": "https://github.com/vishkx/MERN-stack-template/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vishkx/MERN-stack-template.git",
+    "directory": "cli"
+  }
+}
