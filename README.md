@@ -5,6 +5,11 @@
 
 A full-stack starter with MongoDB, Express and React, with sign-up and login in place. It runs on [Bun](https://bun.com), which takes the place of Node.js and npm.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/start-page-dark.png" />
+  <img src=".github/assets/start-page-light.png" alt="The start page: a live request through the stack, with the logo and version of each tool below it" />
+</picture>
+
 ## What's included
 
 | Part     | Tools                                                                                                                                               |
@@ -33,6 +38,15 @@ bun run dev
 
 The app opens at http://localhost:5173 and the API runs at http://localhost:3000. If `MONGO_URL` is empty, the app still starts, but sign-up and login don't work.
 
+## Lighthouse scores
+
+| Production build | Performance | Accessibility | Best practices | SEO |
+| ---------------- | ----------- | ------------- | -------------- | --- |
+| Mobile           | 99          | 100           | 100            | 100 |
+| Desktop          | 100         | 100           | 100            | 100 |
+
+Measured locally on the start page in December 2026. To check your own build, run `bun run build` and `bun run start`, then open Lighthouse in Chrome's DevTools.
+
 ## Scripts
 
 Run these from the project's root folder.
@@ -44,7 +58,7 @@ Run these from the project's root folder.
 | `bun run client` | Starts only the frontend                              |
 | `bun run build`  | Builds the frontend into `frontend/dist`              |
 | `bun run start`  | Serves the API and the built frontend from one server |
-| `bun run test`   | Runs the backend tests                                |
+| `bun run test`   | Runs the backend and page tests                       |
 | `bun run lint`   | Checks the code with ESLint                           |
 | `bun run format` | Formats the code with Prettier                        |
 
@@ -72,6 +86,7 @@ backend/
   test/            Backend tests
   app.js           Express app
   server.js        Starts the server
+frontend/test/     Page tests
 frontend/src/
   components/ui/   shadcn/ui components, yours to edit
   lib/             Axios client and helpers
@@ -86,6 +101,10 @@ To add a shadcn/ui component, run `bunx shadcn@latest add dialog` inside `fronte
 ## Before you go live
 
 The user model and the login flow are a starting point. Add rate limiting, email verification and stricter checks on passwords, and limit `cors()` to your own domain.
+
+## Credits
+
+Logos on the start page come from [Devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org), and belong to their owners.
 
 ## License
 

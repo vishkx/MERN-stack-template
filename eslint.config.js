@@ -15,7 +15,7 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node, Bun: "readonly" } },
   },
   {
-    files: ["frontend/src/**/*.{js,jsx}"],
+    files: ["frontend/{src,test}/**/*.{js,jsx}"],
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: {
       globals: globals.browser,
@@ -27,6 +27,7 @@ export default defineConfig([
     files: [
       "frontend/src/components/ui/**",
       "frontend/src/components/theme-provider.jsx",
+      "frontend/test/**",
     ],
     rules: { "react-refresh/only-export-components": "off" },
   },

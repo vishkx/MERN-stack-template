@@ -14,7 +14,7 @@
     "client": "bun run --filter frontend dev",
     "build": "bun run --filter frontend build",
     "start": "NODE_ENV=production bun run --filter server start",
-    "test": "bun run --filter server test",
+    "test": "bun run --filter '*' test",
     "lint": "bunx --bun eslint . --max-warnings 0",
     "format": "bunx --bun prettier --write ."
   },

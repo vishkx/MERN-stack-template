@@ -1,110 +1,92 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RefreshCw } from "lucide-react";
-import { toast } from "sonner";
 
+import { CopyCommand } from "@/components/copy-command";
+import { RequestPath } from "@/components/request-path";
+import { StackList } from "@/components/stack-list";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { backendStack, frontendStack, icons } from "@/lib/stack";
 import { fetchUsers } from "@/store/slices/usersSlice";
 
-const stack = [
-  { name: "MongoDB", description: "Database, through Mongoose" },
-  { name: "Express", description: "API with sign-up and login" },
-  { name: "React", description: "User interface, built with Vite" },
-  { name: "Bun", description: "Runs the server and installs packages" },
-  { name: "Redux Toolkit", description: "App state and async requests" },
-  { name: "shadcn/ui", description: "Components, styled with Tailwind CSS" },
+const stops = [
+  { name: "React", detail: "The page asks for a list", icon: icons.react },
+  {
+    name: "Redux Toolkit",
+    detail: "The store tracks the request",
+    icon: icons.redux,
+  },
+  { name: "Express", detail: "The backend answers", icon: icons.express },
+];
+
+const commands = [
+  {
+    label: "Add a component",
+    command: "cd frontend && bunx shadcn@latest add dialog",
+  },
+  { label: "Run the tests", command: "bun run test" },
+  { label: "Build for production", command: "bun run build" },
 ];
 
 export default function Home() {
   const dispatch = useDispatch();
-  const { items, status } = useSelector((state) => state.users);
+  const users = useSelector((state) => state.users);
 
   useEffect(() => {
     dispatch(fetchUsers());
   }, [dispatch]);
 
-  const reload = () =>
-    dispatch(fetchUsers())
-      .unwrap()
-      .then(() => toast.success("List reloaded"))
-      .catch(() => toast.error("Couldn't reach the backend"));
-
   return (
-    <main className="mx-auto flex min-h-svh max-w-4xl flex-col gap-10 px-4 py-12">
-      <header className="flex items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-4xl font-semibold tracking-tight">
-            MERN starter
-          </h1>
-          <p className="text-muted-foreground">
-            Edit{" "}
-            <code className="font-mono text-sm">
-              frontend/src/pages/Home.jsx
-            </code>{" "}
-            to begin.
-          </p>
-        </div>
+    <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <header className="flex items-center justify-between py-6">
+        <span className="font-semibold">MERN starter</span>
         <ThemeToggle />
       </header>
 
-      <section
-        aria-label="What's included"
-        className="grid gap-4 sm:grid-cols-2 md:grid-cols-3"
-      >
-        {stack.map(({ name, description }) => (
-          <Card key={name}>
-            <CardHeader>
-              <CardTitle>{name}</CardTitle>
-              <CardDescription>{description}</CardDescription>
-            </CardHeader>
-          </Card>
-        ))}
-      </section>
+      <main className="space-y-16 pt-8 pb-24 sm:pt-14">
+        <div className="max-w-3xl space-y-5">
+          <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-7xl">
+            Your app is running
+          </h1>
+          <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
+            Open{" "}
+            <code className="text-base text-foreground">
+              frontend/src/pages/Home.jsx
+            </code>{" "}
+            and start editing. Changes show here as soon as you save.
+          </p>
+        </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Live data</CardTitle>
-          <CardDescription>
-            Fetched from your Express backend, stored in Redux, shown here.
-          </CardDescription>
-          <CardAction>
-            <Button
+        <RequestPath
+          stops={stops}
+          request={users}
+          failure="The backend didn't answer. Run the server, then send another request."
+          onSend={() => dispatch(fetchUsers())}
+        >
+          {users.items.map((item) => (
+            <Badge
+              key={item}
               variant="outline"
-              size="sm"
-              onClick={reload}
-              disabled={status === "loading"}
+              className="border-panel-muted/50 text-panel-foreground"
             >
-              <RefreshCw /> Reload
-            </Button>
-          </CardAction>
-        </CardHeader>
-        <CardContent className="flex min-h-6 flex-wrap gap-2">
-          {status === "loading" && <Skeleton className="h-6 w-full" />}
-          {status === "failed" && (
-            <p className="text-sm text-destructive">
-              Couldn&apos;t reach the backend. Start it with bun run server,
-              then reload.
-            </p>
-          )}
-          {status === "succeeded" &&
-            items.map((item) => (
-              <Badge key={item} variant="secondary">
-                {item}
-              </Badge>
+              {item}
+            </Badge>
+          ))}
+        </RequestPath>
+
+        <StackList title="Frontend" items={frontendStack} />
+
+        <StackList title="Backend" items={backendStack} />
+
+        <section className="grid gap-4 md:grid-cols-[10rem_1fr] md:gap-8">
+          <h2 className="text-2xl font-semibold">Next steps</h2>
+          <ul>
+            {commands.map((item) => (
+              <CopyCommand key={item.command} {...item} />
             ))}
-        </CardContent>
-      </Card>
-    </main>
+          </ul>
+        </section>
+      </main>
+    </div>
   );
 }
